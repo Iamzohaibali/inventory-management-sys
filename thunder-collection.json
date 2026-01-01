@@ -1,0 +1,223 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Inventory Management API",
+  "dateExported": "2024-12-22",
+  "version": "1.1",
+  "folders": [
+    {
+      "name": "Authentication",
+      "id": "auth-folder"
+    },
+    {
+      "name": "Suppliers",
+      "id": "suppliers-folder"
+    },
+    {
+      "name": "Products",
+      "id": "products-folder"
+    },
+    {
+      "name": "Sales",
+      "id": "sales-folder"
+    },
+    {
+      "name": "Reports",
+      "id": "reports-folder"
+    }
+  ],
+  "requests": [
+    {
+      "name": "Register User",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/register",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Admin User\",\n  \"email\": \"admin@test.com\",\n  \"password\": \"admin123\",\n  \"role\": \"admin\"\n}",
+        "form": []
+      },
+      "folderId": "auth-folder"
+    },
+    {
+      "name": "Login",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"admin123\"\n}",
+        "form": []
+      },
+      "folderId": "auth-folder"
+    },
+    {
+      "name": "Get Current User",
+      "method": "GET",
+      "url": "http://localhost:5000/api/auth/me",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "folderId": "auth-folder"
+    },
+    {
+      "name": "Create Supplier",
+      "method": "POST",
+      "url": "http://localhost:5000/api/suppliers",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Tech Supplies Co\",\n  \"email\": \"contact@techsupplies.com\",\n  \"phone\": \"+1234567890\",\n  \"address\": {\n    \"street\": \"123 Tech Street\",\n    \"city\": \"San Francisco\",\n    \"state\": \"CA\",\n    \"zipCode\": \"94102\",\n    \"country\": \"USA\"\n  },\n  \"contactPerson\": \"John Doe\"\n}",
+        "form": []
+      },
+      "folderId": "suppliers-folder"
+    },
+    {
+      "name": "Get All Suppliers",
+      "method": "GET",
+      "url": "http://localhost:5000/api/suppliers",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "folderId": "suppliers-folder"
+    },
+    {
+      "name": "Create Product",
+      "method": "POST",
+      "url": "http://localhost:5000/api/products",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Wireless Mouse\",\n  \"sku\": \"WM-001\",\n  \"category\": \"Electronics\",\n  \"price\": 29.99,\n  \"costPrice\": 15.00,\n  \"quantity\": 100,\n  \"reorderLevel\": 20,\n  \"supplier\": \"SUPPLIER_ID_HERE\",\n  \"description\": \"Ergonomic wireless mouse\"\n}",
+        "form": []
+      },
+      "folderId": "products-folder"
+    },
+    {
+      "name": "Get All Products",
+      "method": "GET",
+      "url": "http://localhost:5000/api/products",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "folderId": "products-folder"
+    },
+    {
+      "name": "Get Low Stock Products",
+      "method": "GET",
+      "url": "http://localhost:5000/api/products/low-stock",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "folderId": "products-folder"
+    },
+    {
+      "name": "Create Sale",
+      "method": "POST",
+      "url": "http://localhost:5000/api/sales",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"customerName\": \"Jane Smith\",\n  \"customerEmail\": \"jane@example.com\",\n  \"customerPhone\": \"+1234567890\",\n  \"items\": [\n    {\n      \"product\": \"PRODUCT_ID_HERE\",\n      \"quantity\": 2,\n      \"price\": 29.99\n    }\n  ],\n  \"paymentMethod\": \"credit_card\"\n}",
+        "form": []
+      },
+      "folderId": "sales-folder"
+    },
+    {
+      "name": "Get All Sales",
+      "method": "GET",
+      "url": "http://localhost:5000/api/sales",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "folderId": "sales-folder"
+    },
+    {
+      "name": "Dashboard Statistics",
+      "method": "GET",
+      "url": "http://localhost:5000/api/reports/dashboard",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "folderId": "reports-folder"
+    },
+    {
+      "name": "Sales Report",
+      "method": "GET",
+      "url": "http://localhost:5000/api/reports/sales?startDate=2024-01-01&endDate=2024-12-31",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "folderId": "reports-folder"
+    },
+    {
+      "name": "Inventory Report",
+      "method": "GET",
+      "url": "http://localhost:5000/api/reports/inventory",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer YOUR_TOKEN_HERE"
+        }
+      ],
+      "folderId": "reports-folder"
+    }
+  ]
+}
